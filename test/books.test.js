@@ -5,9 +5,9 @@ import { classifyNextStep } from "../src/nextSteps.js";
 
 const match = (q) => matchBook(q, classifyNextStep(q))?.series ?? null;
 
-test("all ten pocket guides are present with real ASINs", () => {
+test("all twelve pocket guides are present with real ASINs", () => {
   const nums = BOOKS.map((b) => b.series).sort((a, b) => a - b);
-  assert.deepEqual(nums, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.deepEqual(nums, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   for (const b of BOOKS) assert.match(b.url, /^https:\/\/www\.amazon\.com\/dp\/B0[A-Z0-9]{8}$/);
 });
 
@@ -156,4 +156,20 @@ test("Crisis and hurting questions never get a book, even on a matching topic", 
 
 test("bookUrl appends the Associates tag", () => {
   assert.equal(bookUrl(BOOKS[0]), `${BOOKS[0].url}?tag=restlessfaith-20`);
+});
+
+
+test("Pocket Guides 11 and 12 link to the correct Amazon listings", () => {
+  for (const [id, asin, series] of [
+    ["seven-sins-seven-virtues", "B0HT7V5G2B", 11],
+    ["is-that-what-jesus-meant", "B0HT81WDG7", 12],
+  ]) {
+    const book = BOOKS.find(b => b.id === id);
+    assert.equal(book.series, series);
+    assert.equal(book.url, `https://www.amazon.com/dp/${asin}`);
+    const purchase = new URL(bookUrl(book));
+    assert.ok(purchase.pathname.startsWith(`/dp/${asin}/`));
+    assert.equal(purchase.searchParams.get("tag"), "restlessfaith-20");
+    assert.equal(match(book.title), series);
+  }
 });

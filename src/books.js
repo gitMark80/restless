@@ -1,4 +1,4 @@
-// Restless Faith Pocket Guides — the ten books published by Restless Faith
+// Restless Faith Pocket Guides — the books published by Restless Faith
 // Media under the pen name M. B. Reston. Pure data + matching; rendered by
 // BookCard / BooksModal in App.jsx.
 //
@@ -149,6 +149,34 @@ export const BOOKS = [
     },
     pattern:
       /where is jesus|what'?s the point|so many (rules|saints|devotions|traditions)|too many rules|religion (vs|versus|or|not) relationship|relationship (with jesus|not religion)|about jesus or|jesus or the church|lost sight of jesus|focus on (jesus|christ)|christ[- ]centered|d[oó]nde est[aá] jes[uú]s|cu[aá]l es el (punto|sentido)|tantas (reglas|devociones|tradiciones)|religi[oó]n o relaci[oó]n|relaci[oó]n con jes[uú]s|centrado en cristo/,
+  },
+  {
+    id: "seven-sins-seven-virtues",
+    cover: "/covers/seven-sins-seven-virtues.svg",
+    series: 11,
+    title: "Seven Sins. Seven Virtues.",
+    subtitle: "Breaking the Habits That Keep Us from God",
+    author: "M. B. Reston",
+    dateModified: "2026-11-29",
+    affiliateUrl: "https://www.amazon.com/dp/B0HT7V5G2B/ref=cm_sw_r_as_gl_api_gl_i_GZ3MJPDJQWPRH5M8DTGR?linkCode=ml1&tag=restlessfaith-20&linkId=48a3d3a8b0fae85231426ecc3939fa8d&gaOptInStatus=true",
+    tagline: {"en":"A Catholic guide to recognizing the seven capital sins and cultivating the virtues that help us break harmful habits and grow closer to God.","es":"Una guía católica para reconocer los siete pecados capitales y cultivar las virtudes que nos ayudan a romper hábitos dañinos y acercarnos a Dios. (Solo en inglés.)"},
+    url: amazon("B0HT7V5G2B"),
+    description: "Why do we repeat choices we know are harmful? Seven Sins. Seven Virtues. explores the seven capital sins and the virtues that help us turn away from them.\n\nFrom pride and envy to anger, sloth, greed, gluttony, and lust, this Catholic pocket guide invites readers to recognize habits that keep them from God and take practical steps toward a life shaped by virtue and grace.\n\nBook 11 in the Restless Faith Pocket Guides series.",
+    pattern: /seven sins[. ,]+seven virtues|seven (deadly|capital) sins|seven (contrary|opposing) virtues|siete pecados capitales|siete virtudes opuestas/,
+  },
+  {
+    id: "is-that-what-jesus-meant",
+    cover: "/covers/is-that-what-jesus-meant.svg",
+    series: 12,
+    title: "Is That What Jesus Meant?",
+    subtitle: "The Words and Context Behind Catholic Belief",
+    author: "M. B. Reston",
+    dateModified: "2026-11-29",
+    affiliateUrl: "https://www.amazon.com/dp/B0HT81WDG7/ref=cm_sw_r_as_gl_api_gl_i_WY930C6HCAKV7RGKB64M?linkCode=ml1&tag=restlessfaith-20&linkId=5ae966bb5af50b15c3b2e1337543127c&gaOptInStatus=true",
+    tagline: {"en":"Explore the words and biblical context behind Catholic beliefs about worship, authority, Mary, the sacraments, sacred images, and faith expressed in love.","es":"Explora las palabras y el contexto bíblico de las creencias católicas sobre el culto, la autoridad, María, los sacramentos, las imágenes sagradas y la fe expresada en el amor. (Solo en inglés.)"},
+    url: amazon("B0HT81WDG7"),
+    description: "What do familiar words in Scripture mean when we read them in context? Is That What Jesus Meant? explores the words and context behind Catholic belief.\n\nThrough twelve chapters, this pocket guide examines Scripture, worship, authority, Mary, the sacraments, sacred images, and faith expressed in love. It invites readers to look beyond isolated verses and consider the wider biblical context of Christian belief.\n\nBook 12 in the Restless Faith Pocket Guides series.",
+    pattern: /is that what jesus meant|words and context behind catholic belief|biblical words in context|meaning of (biblical|scriptural) words|contexto de las palabras b[ií]blicas/,
   },
 ];
 
@@ -424,6 +452,7 @@ export const BOOKS_LANGUAGE_NOTE = {
 };
 
 export function bookUrl(book) {
+  if (book.affiliateUrl) return book.affiliateUrl;
   if (!AMAZON_TAG) return book.url;
   const sep = book.url.includes("?") ? "&" : "?";
   return `${book.url}${sep}tag=${encodeURIComponent(AMAZON_TAG)}`;
