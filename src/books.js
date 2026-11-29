@@ -152,7 +152,7 @@ export const BOOKS = [
   },
   {
     id: "seven-sins-seven-virtues",
-    cover: "/covers/seven-sins-seven-virtues.svg",
+    cover: "/covers/seven-sins-seven-virtues.webp",
     series: 11,
     title: "Seven Sins. Seven Virtues.",
     subtitle: "Breaking the Habits That Keep Us from God",
@@ -166,7 +166,7 @@ export const BOOKS = [
   },
   {
     id: "is-that-what-jesus-meant",
-    cover: "/covers/is-that-what-jesus-meant.svg",
+    cover: "/covers/is-that-what-jesus-meant.webp",
     series: 12,
     title: "Is That What Jesus Meant?",
     subtitle: "The Words and Context Behind Catholic Belief",
