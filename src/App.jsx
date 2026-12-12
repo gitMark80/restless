@@ -5,6 +5,8 @@ import {
   Square,
   ChevronDown,
   BookOpen,
+  Youtube,
+  Facebook,
   Cross,
   Sun,
   Moon,
@@ -37,6 +39,10 @@ function track(name, data) {
 
 const CHAT_STORAGE_KEY = "restless-chat";
 const YOUTUBE_URL = "https://www.youtube.com/@restlessfaithmedia";
+const SOCIAL_LINKS = [
+  { label: "YouTube", href: YOUTUBE_URL, Icon: Youtube },
+  { label: "Facebook", href: "https://www.facebook.com/share/1SVyLegdHN/?mibextid=wwXIfr", Icon: Facebook },
+];
 const NEWSLETTER_DISMISSED_KEY = "rf-newsletter-dismissed";
 
 // The conversation lives in sessionStorage: it survives a reload or a trip to
@@ -203,7 +209,6 @@ const STRINGS = {
     darkMode: "Use dark mode",
     readFullText: "Read source ↗",
     aboutLabel: "About",
-    youtubeLabel: "YouTube",
     youtubeCta: "Watch short answers on YouTube ↗",
     contactLabel: "Contact",
     closeLabel: "Close",
@@ -298,7 +303,6 @@ const STRINGS = {
     darkMode: "Usar modo oscuro",
     readFullText: "Leer fuente ↗",
     aboutLabel: "Acerca de",
-    youtubeLabel: "YouTube",
     youtubeCta: "Ver respuestas breves en YouTube ↗",
     contactLabel: "Contacto",
     closeLabel: "Cerrar",
@@ -2180,9 +2184,6 @@ export default function Restless() {
               <button onClick={() => setActiveModal("about")} style={{ color: theme.subtext, fontSize: "12px" }}>
                 {strings.aboutLabel}
               </button>
-              <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" style={{ color: theme.subtext, fontSize: "12px", textDecoration: "none" }}>
-                {strings.youtubeLabel}
-              </a>
               <button onClick={() => setActiveModal("contact")} style={{ color: theme.subtext, fontSize: "12px" }}>
                 {strings.contactLabel}
               </button>
@@ -2192,15 +2193,6 @@ export default function Restless() {
                 theme={theme}
                 strings={strings}
               />
-            </div>
-            <div className="rf-footer-row">
-              <a
-                data-rf-books="true"
-                href="/books"
-                style={{ color: "#f5d76e", fontSize: "12px", fontWeight: 700 }}
-              >
-                {BOOKS_TEXT[language].label}
-              </a>
               <button
                 onClick={handleSiteShare}
                 className="inline-flex items-center gap-1"
@@ -2217,10 +2209,23 @@ export default function Restless() {
           </div>
         </div>
       </footer>
-      <div style={{ maxWidth: 760, margin: "18px auto 32px", padding: "0 20px", textAlign: "center" }}>
-        <a href="/contribute/" style={{ display: "inline-block", background: "#e5bd62", color: "#14243c", borderRadius: 14, padding: "15px 32px", fontWeight: 800, textDecoration: "none", boxShadow: "0 4px 18px rgba(0,0,0,.18)" }}>
-          {language === "es" ? "Contribuye aquí" : "Contribute Here"}
-        </a>
+      <div className="rf-home-actions">
+        <div className="rf-home-action-row">
+          <a href="/contribute/" className="rf-home-action rf-home-action-primary">
+            {language === "es" ? "Contribuye aquí" : "Contribute Here"}
+          </a>
+          <a href="/books" className="rf-home-action rf-home-action-primary">
+            {BOOKS_TEXT[language].label}
+          </a>
+        </div>
+        <nav className="rf-home-action-row" aria-label={language === "es" ? "Redes sociales" : "Social media"}>
+          {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="rf-home-action rf-home-action-social">
+              <Icon size={16} aria-hidden="true" />
+              {label}
+            </a>
+          ))}
+        </nav>
       </div>
 
       {activeModal === "about" && (

@@ -12,3 +12,54 @@ body {
 #root {
   height: 100%;
 }
+
+.rf-home-actions {
+  display: grid;
+  gap: 10px;
+  margin: 18px auto 32px;
+  padding-inline: 12px;
+}
+
+.rf-home-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.rf-home-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  text-align: center;
+}
+
+.rf-home-action-primary {
+  background: #e5bd62;
+  color: #14243c;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.rf-home-action-social {
+  background: var(--rf-blue-soft);
+  color: var(--rf-ink);
+  border-color: var(--rf-blue);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rf-home-action:hover {
+  text-decoration: underline;
+}
+
+.rf-home-action:focus-visible {
+  outline: 2px solid var(--rf-blue);
+  outline-offset: 3px;
+}
