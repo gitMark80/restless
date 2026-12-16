@@ -30,9 +30,9 @@ const LIST = [
   { id: "the-goal", minutes: 71, buyUrl: "https://payhip.com/b/RZLPr" },
   { id: "hate-sin", minutes: 84, buyUrl: "https://payhip.com/b/9IfNH" },
   { id: "idolatry", minutes: 84, buyUrl: "https://payhip.com/b/FDQMU" },
-  { id: "sinner-mirror", minutes: 82, buyUrl: "" },
-  { id: "seven-sins-seven-virtues", minutes: 85, buyUrl: "" },
-  { id: "is-that-what-jesus-meant", minutes: 90, buyUrl: "" },
+  { id: "sinner-mirror", minutes: 82, buyUrl: "https://payhip.com/b/ijWg0" },
+  { id: "seven-sins-seven-virtues", minutes: 85, buyUrl: "https://payhip.com/b/FxeCI" },
+  { id: "is-that-what-jesus-meant", minutes: 90, buyUrl: "https://payhip.com/b/qdaCN" },
 ];
 
 const BOOK_BY_ID = Object.fromEntries(BOOKS.map((book) => [book.id, book]));
