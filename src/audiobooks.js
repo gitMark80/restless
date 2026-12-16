@@ -21,8 +21,6 @@ import { BOOKS } from "./books.js";
 // Leave empty to show no price.
 export const AUDIOBOOK_PRICE = "";
 
-export const AUDIOBOOK_NARRATOR = "AI Voice John";
-
 const LIST = [
   { id: "protestants", minutes: 75, buyUrl: "" },
   { id: "confess-priest", minutes: 78, buyUrl: "" },

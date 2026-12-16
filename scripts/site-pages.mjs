@@ -11,7 +11,7 @@
 import { TOPICS, TOPIC_BY_SLUG, SITE, topicUrl } from "../content/topics.js";
 import { BOOKS, JOURNALS, PLANNERS, COOKBOOKS, PUZZLES, RECOMMENDED, BOOKS_TEXT, bookUrl } from "../src/books.js";
 
-import { AUDIOBOOKS, AUDIOBOOK_BY_ID, AUDIOBOOK_NARRATOR, audiobookLength, audiobookOnSale } from "../src/audiobooks.js";
+import { AUDIOBOOKS, AUDIOBOOK_BY_ID, audiobookLength, audiobookOnSale } from "../src/audiobooks.js";
 
 const OWN_BOOKS = [...JOURNALS, ...PLANNERS, ...COOKBOOKS, ...PUZZLES, ...BOOKS];
 const ALL_BOOKS = [...OWN_BOOKS, ...RECOMMENDED];
@@ -305,7 +305,7 @@ function audiobookSample(audio) {
 }
 
 function audiobookFacts(audio) {
-  return `Unabridged · ${audiobookLength(audio.minutes)} · Narrated by ${esc(AUDIOBOOK_NARRATOR)} · Download to keep`;
+  return `Unabridged · ${audiobookLength(audio.minutes)} · Download to keep`;
 }
 
 function catalogAudiobook(audio) {
