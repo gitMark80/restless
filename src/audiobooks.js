@@ -24,7 +24,7 @@ export const AUDIOBOOK_PRICE = "";
 const LIST = [
   { id: "protestants", minutes: 75, buyUrl: "https://payhip.com/b/u4GOd" },
   { id: "confess-priest", minutes: 78, buyUrl: "https://payhip.com/b/V10qY" },
-  { id: "raised-catholic", minutes: 71, buyUrl: "" },
+  { id: "raised-catholic", minutes: 71, buyUrl: "https://payhip.com/b/yPHn8" },
   { id: "the-point", minutes: 95, buyUrl: "" },
   { id: "jesus-taught", minutes: 87, buyUrl: "" },
   { id: "the-goal", minutes: 71, buyUrl: "" },
