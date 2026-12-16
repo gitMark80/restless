@@ -6,6 +6,7 @@ import fs from "node:fs";
 import { TOPICS, TOPIC_BY_SLUG } from "../content/topics.js";
 import { renderSite, parseRef, topicSources, plainAnswer } from "../scripts/site-pages.mjs";
 import { BOOKS, JOURNALS, PLANNERS, COOKBOOKS, PUZZLES, RECOMMENDED } from "../src/books.js";
+import { AUDIOBOOKS, audiobookOnSale } from "../src/audiobooks.js";
 import { matchTopics, readDeepLink } from "../src/topicLinks.js";
 import subscribe, { isConfigured, validateSignup } from "../api/subscribe.js";
 
@@ -155,14 +156,14 @@ test("newsletter stays off until Kit is configured, and requires consent", async
 });
 
 
-test("books catalog shows only five compact category filters without search or recommendations", () => {
+test("books catalog shows only compact category filters without search or recommendations", () => {
   const html = site["books.html"];
   assert.doesNotMatch(html, /id="book-search"|data-book-category="all"|data-book-category="recommended"|data-book-group="recommended"/);
   assert.doesNotMatch(html, /<label[^>]*>Find your next book<\/label>/);
   const categories = [...html.matchAll(/data-book-category="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(categories, ["journals", "planners", "puzzles", "cookbooks", "guides"]);
+  assert.deepEqual(categories, ["journals", "planners", "puzzles", "cookbooks", "guides", "audiobooks"]);
   assert.doesNotMatch(html, /data-catalog-feature/);
-  assert.equal((html.match(/<details class="catalog-book"/g) || []).length, ownBooks.length);
+  assert.equal((html.match(/<details class="catalog-book"/g) || []).length, ownBooks.length + AUDIOBOOKS.length);
   assert.doesNotMatch(html, /<details[^>]*\sopen(?:[\s>])/);
   assert.match(html, /<summary>/);
 });
@@ -184,4 +185,23 @@ test("all original titles have discoverable detail pages with matching metadata 
   assert.match(site['books/built-on-rock.html'], /id="inside"/);
   assert.match(site['books.html'], /data-catalog-controls hidden/);
   for (const m of site['books/built-on-rock.html'].matchAll(/src="(\/previews\/[^"]+)"/g)) assert.ok(fs.existsSync(new URL(`../public${m[1]}`, import.meta.url)));
+});
+
+test("audiobooks have a sample, a square cover and a buy button only once a checkout link is set", () => {
+  const catalog = site["books.html"];
+  assert.match(catalog, /data-book-group="audiobooks"/);
+  assert.ok(AUDIOBOOKS.length >= 1);
+  for (const audio of AUDIOBOOKS) {
+    for (const file of [audio.sample, audio.cover]) assert.ok(fs.existsSync(new URL(`../public${file}`, import.meta.url)), `${file} is missing`);
+    assert.ok(Number.isInteger(audio.minutes) && audio.minutes > 30, `${audio.id}: running time`);
+    const detail = site[`books/${audio.id}.html`];
+    for (const [name, html] of [["catalog", catalog], ["detail page", detail]]) {
+      assert.ok(html.includes(`src="${audio.sample}"`), `${audio.id}: sample on ${name}`);
+      const buy = html.includes(`data-rf-audiobook="${audio.id}"`);
+      assert.equal(buy, audiobookOnSale(audio), `${audio.id}: buy button on ${name}`);
+      if (buy) assert.ok(html.includes(`href="${audio.buyUrl}"`), `${audio.id}: checkout link on ${name}`);
+    }
+    assert.match(detail, /id="audiobook"/);
+  }
+  assert.ok(!audiobookOnSale({ buyUrl: "" }) && !audiobookOnSale({ buyUrl: "http://x.test/a" }) && audiobookOnSale({ buyUrl: "https://x.test/a" }));
 });

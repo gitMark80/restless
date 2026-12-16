@@ -198,6 +198,8 @@
         var book = link.getAttribute("data-rf-book") || (href.match(/\/dp\/([A-Z0-9]{10})/i) || [])[1] || "unknown";
         window.rfTrack("Amazon Click", { book: book });
       }
+      var audiobook = link.getAttribute("data-rf-audiobook");
+      if (audiobook) window.rfTrack("Audiobook Click", { book: audiobook });
       var related = link.getAttribute("data-rf-related");
       if (related) window.rfTrack("Related Clicked", { to: related });
       var ask = link.getAttribute("data-rf-ask");

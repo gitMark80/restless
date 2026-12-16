@@ -303,3 +303,20 @@ tbody tr:last-child > * { border-bottom: 0; }
   .catalog-title { font-size: 18px; }
   .catalog-book-content { padding: 4px 16px 20px; }
 }
+
+/* Audiobooks: sample player, buy button or "Coming soon", square covers. */
+.catalog-book summary img[width="80"] { height: 56px; }
+.audiobook-sample { display: block; width: 100%; max-width: 520px; margin: 16px 0 8px; }
+.audiobook-soon { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border: 1.5px dashed var(--line); border-radius: 14px; color: var(--muted); font: 700 14px/1.2 Arial, Helvetica, sans-serif; text-align: center; }
+.catalog-entry > .audiobook-soon { position: absolute; inset: var(--entry-inset) var(--entry-inset) auto auto; width: var(--purchase-width); pointer-events: none; }
+.audiobook-box { display: grid; grid-template-columns: 160px minmax(0,1fr); gap: 24px; align-items: start; margin: 0 0 48px; scroll-margin-top: 90px; }
+.audiobook-box img { width: 160px; height: auto; border-radius: 0; }
+.audiobook-box h2 { margin: 0 0 6px; }
+.audiobook-box-action { margin: 14px 0 0; }
+@media(max-width:600px) {
+  .catalog-book summary img[width="80"] { height: 44px; }
+  .audiobook-soon { font-size: 12px; }
+  .audiobook-box { grid-template-columns: 84px minmax(0,1fr); gap: 16px; }
+  .audiobook-box img { width: 84px; }
+  .audiobook-box .purchase-verb { display: inline; }
+}

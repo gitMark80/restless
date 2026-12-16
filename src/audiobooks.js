@@ -1,0 +1,66 @@
+// Audiobook editions of the Pocket Guides, sold as direct downloads.
+//
+// Checkout, payment and file delivery are handled by an outside digital-product
+// seller (Payhip, Lemon Squeezy, Gumroad…). This site only links to each
+// product's checkout page, so the audiobook files themselves never live here.
+//
+// To put an audiobook on sale:
+//   1. Upload it as a product at the seller and copy its checkout link.
+//   2. Paste the link into `buyUrl` below (it must start with https://).
+//   3. Set `price` if it differs from AUDIOBOOK_PRICE.
+// Until `buyUrl` is filled in, the audiobook shows its sample with a
+// "Coming soon" label instead of a buy button.
+//
+// `id` is the matching book in BOOKS (src/books.js). The sample clip is
+// public/audio/samples/<id>.mp3 and the square cover is
+// public/covers/audio/<id>.webp; scripts/audiobook-assets.sh builds both.
+
+import { BOOKS } from "./books.js";
+
+// Shown on every buy button unless an audiobook sets its own `price`.
+// Leave empty to show no price.
+export const AUDIOBOOK_PRICE = "";
+
+export const AUDIOBOOK_NARRATOR = "AI Voice John";
+
+const LIST = [
+  { id: "protestants", minutes: 75, buyUrl: "" },
+  { id: "confess-priest", minutes: 78, buyUrl: "" },
+  { id: "raised-catholic", minutes: 71, buyUrl: "" },
+  { id: "the-point", minutes: 95, buyUrl: "" },
+  { id: "jesus-taught", minutes: 87, buyUrl: "" },
+  { id: "the-goal", minutes: 71, buyUrl: "" },
+  { id: "hate-sin", minutes: 84, buyUrl: "" },
+  { id: "idolatry", minutes: 84, buyUrl: "" },
+  { id: "sinner-mirror", minutes: 82, buyUrl: "" },
+  { id: "seven-sins-seven-virtues", minutes: 85, buyUrl: "" },
+  { id: "is-that-what-jesus-meant", minutes: 90, buyUrl: "" },
+];
+
+const BOOK_BY_ID = Object.fromEntries(BOOKS.map((book) => [book.id, book]));
+
+export const AUDIOBOOKS = LIST.map((entry) => {
+  const book = BOOK_BY_ID[entry.id];
+  if (!book) throw new Error(`audiobook ${entry.id}: no matching book in src/books.js`);
+  return {
+    ...entry,
+    book,
+    price: entry.price ?? AUDIOBOOK_PRICE,
+    sample: `/audio/samples/${entry.id}.mp3`,
+    cover: `/covers/audio/${entry.id}.webp`,
+  };
+}).sort((a, b) => a.book.series - b.book.series);
+
+export const AUDIOBOOK_BY_ID = Object.fromEntries(AUDIOBOOKS.map((audio) => [audio.id, audio]));
+
+// "1 hr 15 min"
+export function audiobookLength(minutes) {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return [hours ? `${hours} hr` : "", rest ? `${rest} min` : ""].filter(Boolean).join(" ");
+}
+
+// Only a real https link counts as "on sale".
+export function audiobookOnSale(audio) {
+  return /^https:\/\/\S+$/.test(audio.buyUrl || "");
+}

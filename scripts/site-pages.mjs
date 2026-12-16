@@ -11,6 +11,8 @@
 import { TOPICS, TOPIC_BY_SLUG, SITE, topicUrl } from "../content/topics.js";
 import { BOOKS, JOURNALS, PLANNERS, COOKBOOKS, PUZZLES, RECOMMENDED, BOOKS_TEXT, bookUrl } from "../src/books.js";
 
+import { AUDIOBOOKS, AUDIOBOOK_BY_ID, AUDIOBOOK_NARRATOR, audiobookLength, audiobookOnSale } from "../src/audiobooks.js";
+
 const OWN_BOOKS = [...JOURNALS, ...PLANNERS, ...COOKBOOKS, ...PUZZLES, ...BOOKS];
 const ALL_BOOKS = [...OWN_BOOKS, ...RECOMMENDED];
 const BOOK_BY_ID = Object.fromEntries(ALL_BOOKS.map((b) => [b.id, b]));
@@ -18,7 +20,7 @@ const OWN_IDS = new Set(OWN_BOOKS.map((b) => b.id));
 const UPDATED = "2026-10-23";
 const BOOKS_UPDATED = "2026-11-09";
 const CATALOG_UPDATED = OWN_BOOKS.reduce((latest, book) => book.dateModified > latest ? book.dateModified : latest, BOOKS_UPDATED);
-const ASSET_VERSION = "6"; // bump to bust caches of site.css / rf.js
+const ASSET_VERSION = "7"; // bump to bust caches of site.css / rf.js
 
 // --- text helpers -------------------------------------------------------------
 
@@ -286,6 +288,59 @@ function catalogBook(book) {
 </div>`;
 }
 
+// --- audiobooks -------------------------------------------------------------
+// Sold as direct downloads through an outside checkout (src/audiobooks.js).
+// Until an audiobook has a checkout link it shows "Coming soon" instead.
+
+function audiobookAction(audio, from) {
+  if (!audiobookOnSale(audio)) return `<span class="audiobook-soon">Coming soon</span>`;
+  const label = audio.price
+    ? `<span class="purchase-verb">Audiobook · </span>${esc(audio.price)}`
+    : `Buy<span class="purchase-verb"> audiobook</span>`;
+  return `<a class="btn book-purchase audiobook-buy" href="${esc(audio.buyUrl)}" target="_blank" rel="noopener" aria-label="Buy the audiobook: ${esc(audio.book.title)}" data-rf-audiobook="${esc(audio.id)}" data-rf-from="${from}"><span>${label}</span>${ICONS.arrow}</a>`;
+}
+
+function audiobookSample(audio) {
+  return `<audio class="audiobook-sample" controls preload="none" src="${esc(audio.sample)}" aria-label="Audiobook sample: ${esc(audio.book.title)}"></audio>`;
+}
+
+function audiobookFacts(audio) {
+  return `Unabridged · ${audiobookLength(audio.minutes)} · Narrated by ${esc(AUDIOBOOK_NARRATOR)} · Download to keep`;
+}
+
+function catalogAudiobook(audio) {
+  const { book } = audio;
+  return `<div class="catalog-entry audiobook-entry" id="audiobook-${esc(audio.id)}" data-book-search="${esc(book.title)} audiobook">
+  ${audiobookAction(audio, "books")}
+  <details class="catalog-book" name="book-description">
+    <summary>
+      <img src="${esc(audio.cover)}" alt="" width="80" height="80" loading="lazy" decoding="async">
+      <span class="catalog-book-title"><span class="catalog-title">${esc(book.title)}</span><span class="catalog-subtitle">Audiobook · ${audiobookLength(audio.minutes)}</span><span class="catalog-hint"><span class="when-closed">Listen to a sample</span><span class="when-open">Hide sample</span></span></span>
+      <span class="catalog-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="catalog-book-content">
+      ${audiobookSample(audio)}
+      <div class="book-description"><p>${esc(book.tagline.en)}</p></div>
+      <p class="fine">${audiobookFacts(audio)}</p>
+      <div class="catalog-book-actions"><a href="/books/${esc(book.id)}">About this book</a></div>
+    </div>
+  </details>
+</div>`;
+}
+
+function audiobookBox(audio) {
+  return `<section class="card audiobook-box" id="audiobook" aria-labelledby="audiobook-title">
+    <img src="${esc(audio.cover)}" alt="Audiobook cover of ${esc(audio.book.title)}" width="160" height="160" loading="lazy" decoding="async">
+    <div>
+      <p class="eyebrow">Audiobook</p>
+      <h2 id="audiobook-title">Listen to this book</h2>
+      <p class="fine">${audiobookFacts(audio)}</p>
+      ${audiobookSample(audio)}
+      <p class="audiobook-box-action">${audiobookAction(audio, "book-detail")}</p>
+    </div>
+  </section>`;
+}
+
 function bookCard(book, { compact = false, from = "" } = {}) {
   if (from === "books") return catalogBook(book);
   const own = OWN_IDS.has(book.id);
@@ -493,6 +548,9 @@ const BOOK_GROUPS = [
   { id: "puzzles", label: "Puzzles & activities", books: PUZZLES },
   { id: "cookbooks", label: "Cookbooks", books: COOKBOOKS },
   { id: "guides", label: "Pocket guides", books: [...BOOKS].sort((a, b) => a.series - b.series) },
+  // Audio editions of the pocket guides; `books` stays empty so a book's own
+  // page still belongs to its print category.
+  { id: "audiobooks", label: "Audiobooks", books: [], audiobooks: AUDIOBOOKS },
 ];
 
 export function renderBooks() {
@@ -515,11 +573,11 @@ export function renderBooks() {
 ${BOOK_GROUPS.map(g => `<section data-book-group="${g.id}" aria-labelledby="${g.id}">
   <h2 id="${g.id}" class="section-title">${esc(t[`${g.id}Title`])}</h2>
   <p class="fine">${esc(t[`${g.id}Body`])}</p>
-  <div class="shelf">${g.books.map(book => bookCard(book, { from: "books" })).join("\n")}</div>
+  <div class="shelf">${g.audiobooks ? g.audiobooks.map(catalogAudiobook).join("\n") : g.books.map(book => bookCard(book, { from: "books" })).join("\n")}</div>
 </section>`).join("\n")}
 </div>
 <div class="card catalog-empty" data-book-empty hidden><h2>No books in this category</h2><p>Choose another category or show all books.</p><button type="button" class="btn" data-book-reset>Show all books</button></div>
-<p class="fine catalog-disclosure">${esc(t.disclosure)} Books are in English. Prices and available formats are listed on Amazon.</p>
+<p class="fine catalog-disclosure">${esc(t.disclosure)} Books are in English. Prices and available formats are listed on Amazon. Audiobooks are sold directly by Restless Faith Media as downloads.</p>
 <script defer src="/book-catalog.js?v=${ASSET_VERSION}"></script>
 ${newsletterBox("books")}`;
   return page({
@@ -535,6 +593,7 @@ export function renderBook(book) {
   const group = BOOK_GROUPS.find(g => g.books.some(b => b.id === book.id));
   const crumbs = [{ name: "Home", path: "/" }, { name: "Books", path: "/books" }, { name: book.title, path }];
   const related = group.books.filter(b => b.id !== book.id).slice(0, 3);
+  const audio = AUDIOBOOK_BY_ID[book.id];
   const previews = book.id === "built-on-rock" ? [
     ["01_identity_in_christ_300x300.png", "Week 1: Identity in Christ"],
     ["02_known_by_the_father_300x300.png", "Day 1: Known by the Father"],
@@ -552,10 +611,12 @@ export function renderBook(book) {
       <p class="fine">By ${esc(book.author || "M. B. Reston")}${book.author === "Restless Faith Media" ? "" : " · Restless Faith Media"}</p>
       <p class="fine purchase-note">See current pricing and available formats on Amazon. This book is in English.</p>
       ${previews.length ? '<a href="#inside">See interior samples ↓</a>' : ""}
+      ${audio ? '<a href="#audiobook">Listen to the audiobook sample ↓</a>' : ""}
     </header>
     <img class="detail-cover" src="${esc(book.cover)}" alt="Cover of ${esc(book.title)}" width="280" height="420" fetchpriority="high">
     <div class="book-description">${book.description ? bookDescription(book) : `<p>${esc(book.tagline.en)}</p>`}</div>
   </div>
+  ${audio ? audiobookBox(audio) : ""}
   ${previews.length ? `<section id="inside" aria-labelledby="inside-title"><h2 id="inside-title">A look inside</h2><p class="fine">A weekly focus, daily reflection, and space to put your faith into practice.</p><div class="interior-previews">${previews.map(([file, label]) => `<figure><img src="/previews/built-on-rock/${file}" alt="${esc(label)} interior sample" width="300" height="300" loading="lazy"><figcaption>${esc(label)}</figcaption></figure>`).join("")}</div></section>` : ""}
 </article>
 ${related.length ? `<section aria-labelledby="more-books"><h2 id="more-books">More ${esc(group.label.toLowerCase())}</h2><div class="shelf">${related.map(b => bookCard(b, { from: "book-detail" })).join("")}</div></section>` : ""}
