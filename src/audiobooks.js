@@ -25,7 +25,7 @@ const LIST = [
   { id: "protestants", minutes: 75, buyUrl: "https://payhip.com/b/u4GOd" },
   { id: "confess-priest", minutes: 78, buyUrl: "https://payhip.com/b/V10qY" },
   { id: "raised-catholic", minutes: 71, buyUrl: "https://payhip.com/b/yPHn8" },
-  { id: "the-point", minutes: 95, buyUrl: "" },
+  { id: "the-point", minutes: 95, buyUrl: "https://payhip.com/b/i1NjQ" },
   { id: "jesus-taught", minutes: 87, buyUrl: "" },
   { id: "the-goal", minutes: 71, buyUrl: "" },
   { id: "hate-sin", minutes: 84, buyUrl: "" },
