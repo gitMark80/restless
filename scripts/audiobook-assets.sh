@@ -24,6 +24,7 @@ done <<'EOF'
 why-good-protestants-become-catholic-john protestants
 why-do-catholics-confess-to-a-priest confess-priest
 i-was-raised-catholic raised-catholic
+online-mass-doesnt-count online-mass
 the-point the-point
 what-jesus-taught-us jesus-taught
 the-goal the-goal

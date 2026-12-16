@@ -25,6 +25,7 @@ const LIST = [
   { id: "protestants", minutes: 75, buyUrl: "https://payhip.com/b/u4GOd" },
   { id: "confess-priest", minutes: 78, buyUrl: "https://payhip.com/b/V10qY" },
   { id: "raised-catholic", minutes: 71, buyUrl: "https://payhip.com/b/yPHn8" },
+  { id: "online-mass", minutes: 75, buyUrl: "https://payhip.com/b/yRQzd" },
   { id: "the-point", minutes: 95, buyUrl: "https://payhip.com/b/i1NjQ" },
   { id: "jesus-taught", minutes: 87, buyUrl: "https://payhip.com/b/n3Im4" },
   { id: "the-goal", minutes: 71, buyUrl: "https://payhip.com/b/RZLPr" },
@@ -32,7 +33,7 @@ const LIST = [
   { id: "idolatry", minutes: 84, buyUrl: "https://payhip.com/b/FDQMU" },
   { id: "sinner-mirror", minutes: 82, buyUrl: "https://payhip.com/b/ijWg0" },
   { id: "seven-sins-seven-virtues", minutes: 85, buyUrl: "https://payhip.com/b/FxeCI" },
-  { id: "is-that-what-jesus-meant", minutes: 90, buyUrl: "https://payhip.com/b/qdaCN" },
+  { id: "is-that-what-jesus-meant", minutes: 98, buyUrl: "https://payhip.com/b/qdaCN" },
 ];
 
 const BOOK_BY_ID = Object.fromEntries(BOOKS.map((book) => [book.id, book]));
