@@ -9,6 +9,7 @@
 // public/site.css and public/rf.js and need no JavaScript to read.
 
 import { TOPICS, TOPIC_BY_SLUG, SITE, topicUrl } from "../content/topics.js";
+import { parseRef, refsIn, stripRefs } from "../content/refs.js";
 import { BOOKS, JOURNALS, PLANNERS, COOKBOOKS, PUZZLES, RECOMMENDED, BOOKS_TEXT, bookUrl } from "../src/books.js";
 
 import { AUDIOBOOKS, AUDIOBOOK_BY_ID, audiobookLength, audiobookOnSale } from "../src/audiobooks.js";
@@ -20,9 +21,11 @@ const OWN_IDS = new Set(OWN_BOOKS.map((b) => b.id));
 const UPDATED = "2026-10-23";
 const BOOKS_UPDATED = "2026-11-09";
 const CATALOG_UPDATED = OWN_BOOKS.reduce((latest, book) => book.dateModified > latest ? book.dateModified : latest, BOOKS_UPDATED);
-const ASSET_VERSION = "7"; // bump to bust caches of site.css / rf.js
+const ASSET_VERSION = "8"; // bump to bust caches of site.css / rf.js
 
 // --- text helpers -------------------------------------------------------------
+
+export { parseRef };
 
 export function esc(value) {
   return String(value ?? "")
@@ -30,34 +33,6 @@ export function esc(value) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-}
-
-// USCCB Bible URLs use these book slugs.
-const BIBLE_SLUGS = {
-  Genesis: "genesis", Deuteronomy: "deuteronomy", Isaiah: "isaiah", Malachi: "malachi", Psalm: "psalms",
-  Matthew: "matthew", Mark: "mark", Luke: "luke", John: "john", Acts: "acts", Romans: "romans",
-  "1 Corinthians": "1corinthians", "2 Corinthians": "2corinthians", Galatians: "galatians", Ephesians: "ephesians",
-  "1 Timothy": "1timothy", "2 Thessalonians": "2thessalonians", Hebrews: "hebrews", James: "james",
-  "1 Peter": "1peter", Revelation: "revelation",
-};
-const SCRIPTURE_REF = /^((?:\d )?[A-Z][a-z]+) (\d+)(?::(\d+)(?:-(\d+))?)?$/;
-
-export function parseRef(ref) {
-  const ccc = /^CCC (\d{1,4})$/.exec(ref);
-  if (ccc) {
-    const n = Number(ccc[1]);
-    if (n < 1 || n > 2865) return null;
-    return { kind: "ccc", label: `Catechism ${n}`, long: `Catechism of the Catholic Church, §${n}`, href: `/api/source?ccc=${n}`, sort: n };
-  }
-  const m = SCRIPTURE_REF.exec(ref);
-  if (!m || !BIBLE_SLUGS[m[1]]) return null;
-  const [, book, chapter, verse] = m;
-  const href = `https://bible.usccb.org/bible/${BIBLE_SLUGS[book]}/${chapter}${verse ? `?${verse}=` : ""}`;
-  return { kind: "bible", label: ref.replace("-", "–"), long: ref.replace("-", "–"), href };
-}
-
-function refsIn(text) {
-  return [...String(text).matchAll(/\[\[([^\]]+)\]\]/g)].map((m) => m[1]);
 }
 
 // Inline markup → HTML: [[ref]], **bold**, [label](@slug | /path | https://…)
@@ -178,7 +153,7 @@ function siteHeader() {
       <a href="/questions">Questions</a>
       <a href="/books">Books</a>
       <button type="button" class="theme-toggle" aria-label="Switch light or dark mode" onclick="(function(){var r=document.documentElement,n=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('restless-theme',n)}catch(e){}})()">${ICONS.moon}</button>
-      <a class="btn btn-small" href="/">${ICONS.send}<span>Ask</span></a>
+      <a class="btn btn-small" href="/#ask">${ICONS.send}<span>Ask</span></a>
     </nav>
   </div>
 </header>`;
@@ -206,7 +181,7 @@ function siteFooter() {
   return `<footer class="site-footer">
   <div class="wrap">
     <nav aria-label="Footer">
-      <a href="/">Ask a question</a>
+      <a href="/#ask">Ask a question</a>
       <a href="/questions">All questions</a>
       <a href="/books">Books &amp; journals</a>
       <a href="https://www.youtube.com/@restlessfaithmedia" target="_blank" rel="noopener">YouTube</a>
@@ -659,7 +634,7 @@ export function renderPrivacy() {
 export function renderStats() {
   const meta = {
     topics: Object.fromEntries(TOPICS.map((t) => [t.short, { label: t.label, url: topicUrl(t) }])),
-    pages: { home: "Ask (home)", questions: "Questions list", books: "Books page", privacy: "Privacy" },
+    pages: { home: "Home", questions: "Questions list", books: "Books page", privacy: "Privacy" },
     books: Object.fromEntries(ALL_BOOKS.map((b) => [b.id, { title: b.title, own: OWN_IDS.has(b.id) }])),
   };
   const main = `<header class="topic-head stats-head">
@@ -694,7 +669,7 @@ export function renderStats() {
 <section class="card stats-card">
   <h2>Pages</h2>
   <div class="stats-table" id="pages"><p class="fine">Loading…</p></div>
-  <p class="fine"><b>Views</b>: page opened (once per visit). <b>Clicked to</b>: a "Keep exploring" or related link that led here. <b>Ask clicks</b>: someone tapped a question or "Ask" on this page to go ask Restless.</p>
+  <p class="fine"><b>Views</b>: page opened (once per visit). <b>Opened on home</b>: the question was tapped open on the home page to read its short answer. <b>Clicked to</b>: a "Keep exploring", "Read the full answer" or related link that led here. <b>Ask clicks</b>: someone tapped a question or "Ask" on this page to go ask Restless.</p>
 </section>
 <section class="card stats-card">
   <h2>Books</h2>
@@ -753,11 +728,11 @@ function render() {
     .map((k) => {
       const t = META.topics[k];
       const name = t ? \`<a href="\${t.url}">\${esc(t.label)}</a>\` : esc(META.pages[k] || k);
-      return { views: g("page")[k] || 0, row: [name, g("page")[k] || 0, t ? g("related")[k] || 0 : "–", t ? g("topic_ask")[k] || 0 : k === "questions" ? g("topic_ask").hub || 0 : "–"] };
+      return { views: g("page")[k] || 0, row: [name, g("page")[k] || 0, t ? g("home_open")[k] || 0 : "–", t ? g("related")[k] || 0 : "–", t ? g("topic_ask")[k] || 0 : k === "questions" ? g("topic_ask").hub || 0 : "–"] };
     })
     .filter((x) => x.row.slice(1).some((c) => c && c !== "–"))
     .sort((a, b) => b.views - a.views);
-  table($("pages"), ["Page", "Views", "Clicked to", "Ask clicks"], pages.map((x) => x.row), "No page views counted yet for this range.");
+  table($("pages"), ["Page", "Views", "Opened on home", "Clicked to", "Ask clicks"], pages.map((x) => x.row), "No page views counted yet for this range.");
 
   const books = Object.entries(META.books)
     .map(([id, b]) => ({ n: g("amazon")[id] || 0, row: [esc(b.title) + (b.own ? "" : ' <small>(recommended)</small>'), g("amazon")[id] || 0] }))
@@ -823,7 +798,7 @@ export function renderNotFound() {
   <p class="eyebrow">Page not found</p>
   <h1>We couldn't find that page</h1>
   <p class="lede">But you can still ask your question, or start with one of these.</p>
-  <p><a class="btn" href="/">${ICONS.send} Ask a question</a></p>
+  <p><a class="btn" href="/#ask">${ICONS.send} Ask a question</a></p>
 </header>
 <ul class="related hub">
   ${TOPICS.slice(0, 6)
@@ -856,7 +831,7 @@ ${pages.map(([path, lastmod]) => `  <url><loc>${SITE}${path}</loc><lastmod>${las
 // --- social reuse (Reel Studio + export) ------------------------------------
 
 export function plainAnswer(topic) {
-  return topic.answer.replace(/\s*\[\[[^\]]+\]\]/g, "").replace(/\s+([.,;])/g, "$1").trim();
+  return stripRefs(topic.answer);
 }
 
 function csvCell(value) {

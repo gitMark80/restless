@@ -133,6 +133,7 @@
     "Answer Failed": [["fail", "reason"]],
     "Multiple Questions": [["multi", "src", "answers", "2"]],
     "Related Clicked": [["related", "to"]],
+    "Home Answer Opened": [["home_open", "topic"]],
     "Topic Ask Clicked": [["topic_ask", "topic"]],
     "Books Opened": [["books_open", "src"]],
     "Amazon Click": [["amazon", "book"], ["amazon_src", "src"]],
