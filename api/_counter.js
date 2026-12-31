@@ -55,6 +55,7 @@ export const EVENTS = {
   multi: SOURCES, // a visit that got 2+ answers
   fail: FAIL_REASONS, // an answer that failed
   related: TOPICS, // a "Keep exploring" / related-question link clicked, by destination
+  home_open: TOPICS, // a question tapped open on the home page
   topic_ask: [...TOPICS, "hub"], // "Ask" clicked on a question page
   books_open: SOURCES, // the in-app Books shelf opened
   amazon: BOOK_IDS, // an Amazon link clicked, by book
