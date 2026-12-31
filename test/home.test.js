@@ -47,3 +47,14 @@ test("\"Ask\" links on the static pages land on the question box", () => {
   const app = fs.readFileSync(new URL("../src/App.jsx", import.meta.url), "utf8");
   assert.match(app, /window\.location\.hash === "#ask"/);
 });
+
+test("the answer-level buttons sit with the question box, and Reel Studio still finds them", () => {
+  const app = fs.readFileSync(new URL("../src/App.jsx", import.meta.url), "utf8");
+  const header = app.slice(app.indexOf("<header"), app.indexOf("</header>"));
+  const footer = app.slice(app.indexOf("<footer"), app.indexOf("</footer>"));
+  assert.ok(!header.includes("AUDIENCES.map"), "levels are no longer in the header");
+  assert.match(footer, /data-rf-levels="true"/);
+  assert.match(header, /href="\/books" data-rf-books="true"/, "Books & Journals is a labelled link in the header");
+  const reel = fs.readFileSync(new URL("../public/reel/index.html", import.meta.url), "utf8");
+  assert.match(reel, /\[data-rf-levels\] button/);
+});

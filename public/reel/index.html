@@ -602,7 +602,7 @@ function tidySite(){ // hide the bits that don't belong in a reel and set the an
   if(!d.getElementById('rf-reel-css')){const st=d.createElement('style');st.id='rf-reel-css';
     st.textContent='[data-rf-reel-hide]{display:none!important}';d.head.appendChild(st)}
   const want=S.level.toLowerCase();
-  d.querySelectorAll('header button').forEach(b=>{if(b.textContent.trim().toLowerCase()===want)b.click()});
+  d.querySelectorAll('[data-rf-levels] button').forEach(b=>{if(b.textContent.trim().toLowerCase()===want)b.click()});
 }
 site.addEventListener('load',()=>{handToSite();setTimeout(tidySite,400)});
 function loadSite(){try{localStorage.setItem('restless-theme',S.look)}catch(e){}site.src='/?reel=1&t='+Date.now()}
