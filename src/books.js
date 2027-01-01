@@ -184,6 +184,34 @@ export const BOOKS = [
 // the numbered Pocket Guide series.
 export const JOURNALS = [
   {
+    id: "five-minute-journal-marian",
+    cover: "/covers/five-minute-journal-marian.jpg",
+    title: "The Five-Minute Catholic Journal (Marian Edition)",
+    subtitle: "90 Days of Prayer, Gratitude & Reflection",
+    author: "Restless Faith Media",
+    url: "https://link.amazon/B09QzlUKk",
+    description: "Begin with a Scripture passage and a few quiet minutes. Write down three gifts, one person to pray for, and one way to follow Christ today. In the evening, look back with Jesus. Where did you notice grace? When did you find it hard to love?\n\nEvery seventh day, a Sunday reflection helps you prepare for Mass. On days 30, 60, and 90, revisit your entries and notice which prayers and people keep coming back to mind.\n\nThis 200-page pocket edition measures 4.25 × 6 inches and features Mary surrounded by lilies on a blue cover.",
+    tagline: {
+      en: "A pocket journal for women with a Marian cover, morning gratitude prompts, and an evening examen.",
+      es: "Un diario de bolsillo con portada de la Virgen María, gratitud por la mañana y examen de conciencia por la noche. (Solo en inglés.)",
+    },
+    pattern: /\bmarian (?:edition|(?:prayer )?journal|cover)\b|\bdiario mariano\b/,
+  },
+  {
+    id: "five-minute-journal-for-men",
+    cover: "/covers/five-minute-journal-for-men.jpg",
+    title: "The Five-Minute Catholic Journal for Men",
+    subtitle: "90 Days of Prayer, Gratitude & Reflection",
+    author: "Restless Faith Media",
+    url: "https://link.amazon/B07jLHH65",
+    description: "Who needs you to listen today? Is there someone you owe an apology? Bring your work, your friendships, and your family life into five minutes of prayer each morning and evening.\n\nBegin with reflections on St. Joseph, St. Benedict, and St. Augustine. Each morning, read the Scripture passage, give thanks, and choose one action. At night, look back on how you used your words and your time, ask for mercy, and decide what you can put right.\n\nThis 200-page pocket edition measures 4.25 × 6 inches. It includes weekly reflections to prepare for Mass and space to look back on days 30, 60, and 90.",
+    tagline: {
+      en: "A pocket journal for men with morning prayers and an evening examen on work, family, and friendship.",
+      es: "Un diario de bolsillo para hombres con oraciones matutinas y un examen de conciencia sobre el trabajo, la familia y la amistad. (Solo en inglés.)",
+    },
+    pattern: /\b(?:five|5)[ -]minute (?:catholic )?journal for men\b|\bmen[’']s (?:five|5)[ -]minute (?:catholic )?journal\b/,
+  },
+  {
     "id": "leave-the-heavy-here",
     "cover": "/covers/leave-the-heavy-here.jpg",
     "title": "Leave the Heavy Here",
@@ -457,6 +485,8 @@ export const BOOKS_LANGUAGE_NOTE = {
 
 export function bookUrl(book) {
   if (book.affiliateUrl) return book.affiliateUrl;
+  // Amazon share links already encode their destination. Keep the exact URL.
+  if (book.url.startsWith("https://link.amazon/")) return book.url;
   if (!AMAZON_TAG) return book.url;
   const sep = book.url.includes("?") ? "&" : "?";
   return `${book.url}${sep}tag=${encodeURIComponent(AMAZON_TAG)}`;

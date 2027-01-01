@@ -201,7 +201,7 @@
       var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
       if (!link) return;
       var href = link.getAttribute("href") || "";
-      if (/amazon\.[a-z.]+\//i.test(href)) {
+      if (/amazon\.[a-z.]+\//i.test(href) || href.startsWith("https://link.amazon/")) {
         var book = link.getAttribute("data-rf-book") || (href.match(/\/dp\/([A-Z0-9]{10})/i) || [])[1] || "unknown";
         window.rfTrack("Amazon Click", { book: book });
       }

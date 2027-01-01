@@ -106,7 +106,21 @@ test("Journal — prayer habit / gratitude / examen → Five-Minute Catholic Jou
     assert.equal(matchBook(q, "general")?.id, "five-minute-journal", q);
   }
   assert.equal(matchBook("How can I pray more?", "general")?.recommended, false);
-  assert.match(JOURNALS[0].url, /^https:\/\/www\.amazon\.com\/dp\/B0[A-Z0-9]{8}$/);
+  assert.equal(bookUrl(JOURNALS.find((b) => b.id === "five-minute-journal")), "https://www.amazon.com/dp/B0HJYS1NCF?tag=restlessfaith-20");
+});
+
+test("Pocket journals keep their own covers and exact Amazon share links", () => {
+  for (const [id, url] of [
+    ["five-minute-journal-marian", "https://link.amazon/B09QzlUKk"],
+    ["five-minute-journal-for-men", "https://link.amazon/B07jLHH65"],
+  ]) {
+    const journal = JOURNALS.find((b) => b.id === id);
+    assert.equal(journal.author, "Restless Faith Media");
+    assert.equal(journal.cover, `/covers/${id}.jpg`);
+    assert.equal(journal.url, url);
+    assert.equal(bookUrl(journal), url);
+    assert.equal(matchBook(journal.title, "general")?.id, id);
+  }
 });
 
 test("Journal — men / husbands / fathers → Built on Rock", () => {
@@ -122,7 +136,7 @@ test("Journal — men / husbands / fathers → Built on Rock", () => {
   // Raising kids is still the family pocket guide; generic prayer habit is still the Five-Minute journal.
   assert.equal(matchBook("How do I raise my kids Catholic?", "general")?.id, "the-goal");
   assert.equal(matchBook("How can I pray more consistently?", "general")?.id, "five-minute-journal");
-  for (const b of JOURNALS) assert.match(b.url, /^https:\/\/www\.amazon\.com\/dp\/B0[A-Z0-9]{8}$/);
+  for (const b of JOURNALS) assert.match(b.url, /^https:\/\/(?:www\.amazon\.com\/dp\/B0[A-Z0-9]{8}|link\.amazon\/[A-Za-z0-9]+)$/);
 });
 
 test("Journal — doubt / dryness / where do I start → Restless journal", () => {
