@@ -191,6 +191,7 @@ const STRINGS = {
     exploreNote: "",
     startOver: "New conversation",
     questionsLabel: "Questions",
+    navLabel: "Main",
     newsletterTitle: "Grow deeper in your Catholic faith",
     newsletterBody: "Receive thoughtful answers, reflections, and new resources from Restless.faith.",
     newsletterConsent: "Yes, email me from Restless.faith. I can unsubscribe at any time.",
@@ -294,6 +295,7 @@ const STRINGS = {
     exploreNote: "Artículos en inglés.",
     startOver: "Nueva conversación",
     questionsLabel: "Preguntas",
+    navLabel: "Principal",
     newsletterTitle: "Crece en tu fe católica",
     newsletterBody: "Recibe respuestas, reflexiones y nuevos recursos de Restless.faith (en inglés).",
     newsletterConsent: "Sí, envíenme correos de Restless.faith. Puedo darme de baja en cualquier momento.",
@@ -2136,18 +2138,6 @@ export default function Restless() {
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              <a
-                data-rf-books="true"
-                href="/books"
-                aria-label={BOOKS_TEXT[language].label}
-                title={BOOKS_TEXT[language].label}
-                className="h-9 px-3 rounded-full inline-flex items-center gap-1.5"
-                style={{ backgroundColor: theme.accent, color: "#f5d76e", fontSize: "13px", fontWeight: 700 }}
-              >
-                <BookOpen className="w-4 h-4" />
-                <span className="hidden sm:inline">{BOOKS_TEXT[language].label}</span>
-              </a>
-
               <button
                 onClick={handleLanguageToggle}
                 aria-label={strings.langToggleLabel}
@@ -2169,27 +2159,13 @@ export default function Restless() {
             </div>
           </div>
 
-          <div
-            role="group"
-            aria-label={strings.audienceLabel}
-            className="mt-3 flex gap-1.5 overflow-x-auto pb-1"
-          >
-            {AUDIENCES.map((band) => (
-              <button
-                key={band}
-                onClick={() => setAgeBand(band)}
-                aria-pressed={ageBand === band}
-                className="px-3 py-1 rounded-full shrink-0"
-                style={
-                  ageBand === band
-                    ? { backgroundColor: theme.accent, color: theme.accentText, fontSize: "12px", fontWeight: 700 }
-                    : { backgroundColor: theme.toggleInactiveBg, color: theme.subtext, fontSize: "12px" }
-                }
-              >
-                {strings.ageLabels[band]}
-              </button>
-            ))}
-          </div>
+          <nav className="rf-header-nav" aria-label={strings.navLabel}>
+            <a href="/questions">{strings.questionsLabel}</a>
+            <a href="/books" data-rf-books="true" className="rf-header-books">
+              <BookOpen aria-hidden="true" />
+              {BOOKS_TEXT[language].label}
+            </a>
+          </nav>
         </div>
       </header>
 
@@ -2282,6 +2258,17 @@ export default function Restless() {
               <p>{strings.askLeadBody}</p>
             </div>
           )}
+
+          <div className="rf-levels" role="group" aria-label={strings.audienceLabel} data-rf-levels="true">
+            <span className="rf-levels-label" aria-hidden="true">
+              {strings.audienceLabel}
+            </span>
+            {AUDIENCES.map((band) => (
+              <button key={band} type="button" onClick={() => setAgeBand(band)} aria-pressed={ageBand === band}>
+                {strings.ageLabels[band]}
+              </button>
+            ))}
+          </div>
 
           <StarterQuestions theme={theme} strings={strings} chooseStarter={chooseStarter} />
 

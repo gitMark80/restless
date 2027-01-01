@@ -337,3 +337,112 @@ main .rf-home-fine {
     transition: none;
   }
 }
+
+/* Header: brand, language and light/dark on the first row; Questions and
+   Books & Journals as labelled links on the second. */
+header h1 {
+  white-space: nowrap;
+}
+
+/* On a narrow phone, or with the text size turned up, the name gets smaller
+   and then the "R." mark steps aside, so nothing sits on top of the name. */
+header > div {
+  container-type: inline-size;
+}
+
+@container (max-width: 285px) {
+  header > div h1 {
+    font-size: 20px !important;
+  }
+}
+
+@container (max-width: 262px) {
+  header .w-9.h-9.rounded-xl {
+    display: none;
+  }
+}
+
+.rf-header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+header .rf-header-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 14px;
+  background: var(--rf-paper);
+  border: 1px solid var(--rf-line);
+  border-radius: 999px;
+  color: var(--rf-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+header .rf-header-nav a.rf-header-books {
+  background: #e5bd62;
+  border-color: #e5bd62;
+  color: #14243c;
+}
+
+.rf-header-books svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+header .rf-header-nav a:hover {
+  text-decoration: underline;
+}
+
+header .rf-header-nav a:focus-visible {
+  outline: 2px solid var(--rf-blue);
+  outline-offset: 2px;
+}
+
+/* Answer level, above the question box. */
+.rf-levels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.rf-levels-label {
+  flex-basis: 100%;
+  color: var(--rf-muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+footer .rf-levels button[aria-pressed] {
+  min-height: 36px;
+  padding: 6px 8px;
+  background: var(--rf-paper);
+  border: 1px solid var(--rf-line);
+  border-radius: 999px;
+  color: var(--rf-ink) !important;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+footer .rf-levels button[aria-pressed="true"] {
+  background: var(--rf-blue);
+  border-color: var(--rf-blue);
+  color: #fff !important;
+}
+
+footer .rf-levels button:focus-visible {
+  outline: 2px solid var(--rf-blue);
+  outline-offset: 2px;
+}
