@@ -1,0 +1,26 @@
+/* Self-hosted typefaces (SIL Open Font License; see the OFL-*.txt files here).
+   Latin subset only. font-display: swap keeps text visible while they load. */
+@font-face {
+  font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("/fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Libre Baskerville"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("/fonts/libre-baskerville-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Libre Baskerville"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("/fonts/libre-baskerville-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+}

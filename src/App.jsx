@@ -13,11 +13,9 @@ import {
   Share2,
   Check,
   X,
-  GraduationCap,
   ImageDown,
   RefreshCcw,
   Lightbulb,
-  Users,
   Minus,
   Plus,
 } from "lucide-react";
@@ -26,7 +24,6 @@ import { NEXT_STEP_TEXT, classifyNextStep, nextStepContent } from "./nextSteps.j
 import { BOOKS, JOURNALS, PLANNERS, COOKBOOKS, PUZZLES, RECOMMENDED, BOOKS_TEXT, BOOKS_LANGUAGE_NOTE, bookUrl, matchBook } from "./books.js";
 import { drawShareCard } from "./shareCard.js";
 import { matchTopics, readDeepLink, topicUrl } from "./topicLinks.js";
-import { HOME_QUESTIONS, QUESTION_COUNT } from "./homeQuestions.js";
 
 // Conversion analytics (public/rf.js → Vercel Web Analytics custom events).
 // Never pass question text here.
@@ -66,17 +63,17 @@ const AUDIENCES = ["Middle School", "High School", "College", "Adult"];
 
 const THEMES = {
   dark: {
-    bg: "#0B1020",
-    surface: "#121A2B",
-    cardBg: "#172136",
+    bg: "#0F1C2A",
+    surface: "#172A3D",
+    cardBg: "#172A3D",
     elevated: "#1D2940",
     citationBg: "#111A2B",
     border: "rgba(233, 204, 150, 0.16)",
     citationBorder: "rgba(233, 204, 150, 0.24)",
-    text: "#F6F0E5",
-    subtext: "#C4BBAA",
+    text: "#ECE7DD",
+    subtext: "#A9B3BD",
     muted: "#8D95A5",
-    accent: "#E0B96A",
+    accent: "#DCBB7C",
     accentSecondary: "#A94E48",
     accentText: "#101522",
     success: "#9FC5A9",
@@ -87,18 +84,18 @@ const THEMES = {
     heroGlow: "rgba(224,185,106,0.08)",
   },
   light: {
-    bg: "#F8F3E9",
+    bg: "#FAF8F3",
     surface: "#FFFDF8",
     cardBg: "#FFFFFF",
     elevated: "#F3E9D9",
     citationBg: "#F7EFE2",
     border: "rgba(93, 48, 43, 0.14)",
     citationBorder: "rgba(93, 48, 43, 0.22)",
-    text: "#2B241D",
-    subtext: "#675D51",
+    text: "#292929",
+    subtext: "#5D6368",
     muted: "#8F8578",
-    accent: "#7E3B36",
-    accentSecondary: "#C79A4C",
+    accent: "#14283D",
+    accentSecondary: "#B28B49",
     accentText: "#FFF9EF",
     success: "#3F7651",
     toggleInactiveBg: "#EFE6D8",
@@ -114,12 +111,12 @@ const THEME_STORAGE_KEY = "restless-theme";
 const FONT_SCALE_STORAGE_KEY = "restless-font-scale";
 
 function readStoredMode() {
-  if (typeof window === "undefined") return "dark";
+  if (typeof window === "undefined") return "light";
   try {
     const storedMode = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return storedMode === "light" || storedMode === "dark" ? storedMode : "dark";
+    return storedMode === "light" || storedMode === "dark" ? storedMode : "light";
   } catch {
-    return "dark";
+    return "light";
   }
 }
 
@@ -139,15 +136,11 @@ const STRINGS = {
     humanBadge: "Questions • Evidence • Next steps",
     heroTitle: "For the questions that won’t leave you alone.",
     heroBody: "Bring any question about life, feelings, relationships, or faith. Find answers rooted in Catholic teaching.",
-    homeLede:
-      "Clear Catholic answers to the questions people ask most. Every one shows its sources in Scripture and the Catechism, so you can check it yourself.",
-    homeListLabel: "Start with a question",
-    homeSourcesLabel: "Where this comes from",
-    homeFullAnswer: "Read the full answer",
-    homeAllQuestions: (count) => `See all ${count} questions`,
-    homeLanguageNote: "",
-    askLeadTitle: "Have a different question?",
-    askLeadBody: "Ask it here. You'll get a clear answer with the Scripture and Catechism sources to check it.",
+    askEyebrow: "Ask a question",
+    askIntro: "Ask anything about the Catholic faith, or about life. You'll get a clear answer with the Scripture and Catechism sources to check it.",
+    askBrowse: "Browse answered questions",
+    homeLabel: "Home",
+    shopLabel: "Shop Books",
     principles: [
       { title: "Answers", body: "Honest, well-researched and easy to understand." },
       { title: "Sources", body: "Know where the answers come from." },
@@ -190,7 +183,7 @@ const STRINGS = {
     exploreTitle: "Keep exploring",
     exploreNote: "",
     startOver: "New conversation",
-    questionsLabel: "Questions",
+    questionsLabel: "Catholic Questions",
     navLabel: "Main",
     newsletterTitle: "Grow deeper in your Catholic faith",
     newsletterBody: "Receive thoughtful answers, reflections, and new resources from Restless.faith.",
@@ -243,15 +236,11 @@ const STRINGS = {
     humanBadge: "Preguntas • Evidencia • Próximos pasos",
     heroTitle: "Para las preguntas que no te dejan en paz.",
     heroBody: "Trae cualquier pregunta sobre la vida, las emociones, las relaciones o la fe. Encuentra respuestas basadas en la enseñanza católica.",
-    homeLede:
-      "Respuestas católicas claras a las preguntas más frecuentes. Cada una muestra sus fuentes en la Escritura y el Catecismo, para que puedas comprobarla.",
-    homeListLabel: "Empieza con una pregunta",
-    homeSourcesLabel: "De dónde viene",
-    homeFullAnswer: "Leer la respuesta completa",
-    homeAllQuestions: (count) => `Ver las ${count} preguntas`,
-    homeLanguageNote: "Por ahora estas respuestas están en inglés.",
-    askLeadTitle: "¿Tienes otra pregunta?",
-    askLeadBody: "Hazla aquí. Recibirás una respuesta clara con las fuentes de la Escritura y el Catecismo para comprobarla.",
+    askEyebrow: "Haz una pregunta",
+    askIntro: "Pregunta lo que quieras sobre la fe católica o sobre la vida. Recibirás una respuesta clara con las fuentes de la Escritura y el Catecismo para comprobarla.",
+    askBrowse: "Ver preguntas respondidas (en inglés)",
+    homeLabel: "Inicio",
+    shopLabel: "Libros",
     principles: [
       { title: "Respuestas", body: "Claras, bien investigadas y fáciles de entender." },
       { title: "Fuentes", body: "Mira de dónde vienen las respuestas." },
@@ -294,7 +283,7 @@ const STRINGS = {
     exploreTitle: "Sigue explorando",
     exploreNote: "Artículos en inglés.",
     startOver: "Nueva conversación",
-    questionsLabel: "Preguntas",
+    questionsLabel: "Preguntas católicas",
     navLabel: "Principal",
     newsletterTitle: "Crece en tu fe católica",
     newsletterBody: "Recibe respuestas, reflexiones y nuevos recursos de Restless.faith (en inglés).",
@@ -504,7 +493,7 @@ function CitationCard({ source, isOpen, onToggle, theme, strings }) {
       className="min-w-0"
       style={{
         border: `1px solid ${theme.citationBorder}`,
-        borderRadius: "0.85rem",
+        borderRadius: "3px",
         overflow: "hidden",
         backgroundColor: theme.citationBg,
       }}
@@ -659,7 +648,7 @@ function NextStepPanel({ questionText, theme, language, onPrompt }) {
     justifyContent: "center",
     minHeight: "40px",
     padding: "0.55rem 0.8rem",
-    borderRadius: "999px",
+    borderRadius: "3px",
     border: `1px solid ${theme.citationBorder}`,
     color: theme.accent,
     background: "transparent",
@@ -677,7 +666,7 @@ function NextStepPanel({ questionText, theme, language, onPrompt }) {
         marginTop: "0.9rem",
         padding: "1rem",
         border: `1px solid ${theme.citationBorder}`,
-        borderRadius: "1rem",
+        borderRadius: "3px",
         background: theme.citationBg,
       }}
     >
@@ -770,7 +759,7 @@ function BookCard({ book, theme, language, onOpenBooks }) {
         marginTop: "0.9rem",
         padding: "1rem",
         border: `1px solid ${theme.citationBorder}`,
-        borderRadius: "1rem",
+        borderRadius: "3px",
         background: theme.citationBg,
       }}
     >
@@ -1019,7 +1008,7 @@ function BooksModal({ theme, strings, language, onClose }) {
               marginTop: "1.2rem",
               padding: "1rem",
               border: `1px solid ${theme.citationBorder}`,
-              borderRadius: "1rem",
+              borderRadius: "3px",
               backgroundColor: theme.citationBg,
             }}
           >
@@ -1151,7 +1140,7 @@ function RelatedTopics({ topics, theme, strings }) {
       style={{
         padding: "0.9rem 1rem",
         border: `1px solid ${theme.citationBorder}`,
-        borderRadius: "1rem",
+        borderRadius: "3px",
         background: theme.citationBg,
       }}
     >
@@ -1192,7 +1181,7 @@ function NewsletterCard({ theme, strings, onDismiss }) {
     <section
       ref={boxRef}
       data-restless-newsletter="true"
-      style={{ padding: "1rem", border: `1px solid ${theme.citationBorder}`, borderRadius: "1rem", background: theme.citationBg }}
+      style={{ padding: "1rem", border: `1px solid ${theme.citationBorder}`, borderRadius: "3px", background: theme.citationBg }}
     >
       <div data-rf-newsletter-box>
         <h3 style={{ margin: 0, color: theme.text, fontSize: "17px", fontWeight: 800 }}>{strings.newsletterTitle}</h3>
@@ -1464,210 +1453,16 @@ function TextSizeControls({ fontScale, setFontScale, theme, strings }) {
   );
 }
 
-function WelcomePanel({ theme, strings }) {
-  const [openPrinciple, setOpenPrinciple] = useState(null);
+// What the Ask page shows before the first question.
+function AskIntro({ strings }) {
   return (
-    <section
-      className="rounded-3xl overflow-hidden"
-      style={{
-        background: `radial-gradient(circle at top right, ${theme.heroGlow}, transparent 45%), ${theme.surface}`,
-        border: `1px solid ${theme.border}`,
-      }}
-    >
-      <div className="p-5 sm:p-6">
-        <div
-          className="inline-flex items-center gap-2 rounded-full px-3 py-1.5"
-          style={{ backgroundColor: theme.elevated, color: theme.accent, fontSize: "12px", fontWeight: 700 }}
-        >
-          <Cross className="w-3.5 h-3.5" />
-          {strings.humanBadge}
-        </div>
-
-        <h2
-          className="mt-4"
-          style={{
-            color: theme.text,
-            fontSize: "clamp(28px, 6vw, 40px)",
-            lineHeight: 1.08,
-            fontWeight: 800,
-            letterSpacing: "-0.03em",
-          }}
-        >
-          {strings.heroTitle}
-        </h2>
-        <p className="mt-3 leading-relaxed" style={{ color: theme.subtext, fontSize: "16px", maxWidth: "36rem" }}>
-          {strings.heroBody}
-        </p>
-
-        <div className="grid grid-cols-3 gap-1.5 mt-4">
-          {strings.principles.map((item, idx) => {
-            const Icon = idx === 0 ? Lightbulb : idx === 1 ? BookOpen : Users;
-            const isOpen = openPrinciple === idx;
-            return (
-              <button
-                key={item.title}
-                type="button"
-                aria-expanded={isOpen}
-                onClick={() => setOpenPrinciple(isOpen ? null : idx)}
-                className="rounded-xl px-2.5 py-2 flex items-center gap-1.5 min-w-0"
-                style={{
-                  backgroundColor: theme.cardBg,
-                  border: `1px solid ${isOpen ? theme.accent : theme.border}`,
-                  boxShadow: isOpen ? `0 0 0 2px ${theme.accent}33` : "none",
-                }}
-              >
-                <Icon className="w-3.5 h-3.5 shrink-0" style={{ color: theme.accent }} />
-                <span
-                  className="truncate whitespace-nowrap"
-                  style={{ color: theme.text, fontSize: "12px", fontWeight: 700 }}
-                >
-                  {item.title}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        {openPrinciple !== null && (
-          <p
-            className="mt-2 rounded-xl px-3 py-2.5 leading-relaxed"
-            style={{
-              backgroundColor: theme.cardBg,
-              border: `1px solid ${theme.border}`,
-              color: theme.subtext,
-              fontSize: "14px",
-            }}
-          >
-            <strong style={{ color: theme.text }}>{strings.principles[openPrinciple].title}.</strong>{" "}
-            {strings.principles[openPrinciple].body}
-          </p>
-        )}
-      </div>
-
-      <div
-        className="px-5 sm:px-6 py-4"
-        style={{ backgroundColor: theme.citationBg, borderTop: `1px solid ${theme.border}` }}
-      >
-        <div className="flex items-start gap-3">
-          <GraduationCap className="w-5 h-5 shrink-0 mt-0.5" style={{ color: theme.accent }} />
-          <div>
-            <h3 style={{ color: theme.text, fontSize: "17px", fontWeight: 700 }}>{strings.studentTitle}</h3>
-            <p className="mt-1 leading-relaxed" style={{ color: theme.subtext, fontSize: "14px" }}>
-              {strings.studentBody}
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-  );
-}
-
-// The home page before any question is asked: the questions people ask most,
-// each opening to its short answer, the sources it cites and one book that
-// goes deeper (src/homeQuestions.js). Styled by .rf-home in index.css.
-function HomeQuestion({ item, isOpen, onToggle, strings, language }) {
-  const { book } = item;
-  const bodyId = `rf-q-${item.short}`;
-  return (
-    <div className="rf-q" data-open={isOpen ? "true" : "false"}>
-      <h3>
-        <button type="button" aria-expanded={isOpen} aria-controls={bodyId} onClick={onToggle}>
-          <span>{item.question}</span>
-          <ChevronDown aria-hidden="true" />
-        </button>
-      </h3>
-      {isOpen && (
-        <div id={bodyId} className="rf-q-body">
-          <p className="rf-q-answer">{item.answer}</p>
-
-          <p className="rf-q-label">{strings.homeSourcesLabel}</p>
-          <ul className="rf-q-sources">
-            {item.sources.map((source) => (
-              <li key={source.label}>
-                <a href={source.href} target="_blank" rel={source.kind === "ccc" ? "noopener nofollow" : "noopener"}>
-                  {source.label} <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <a className="rf-q-full" href={item.url} data-rf-related={item.short}>
-            {strings.homeFullAnswer} <span aria-hidden="true">→</span>
-          </a>
-
-          {book && (
-            <div className="rf-q-book">
-              <a href={`/books/${book.id}`} tabIndex={-1} aria-hidden="true">
-                <img src={book.cover} alt="" width="60" height="90" loading="lazy" decoding="async" />
-              </a>
-              <div className="rf-q-book-text">
-                <p className="rf-q-label">{BOOKS_TEXT[language].cardEyebrow}</p>
-                <p className="rf-q-book-title">
-                  <a href={`/books/${book.id}`}>{book.title}</a>
-                </p>
-                {book.subtitle && <p className="rf-q-book-subtitle">{book.subtitle}</p>}
-                <a
-                  className="rf-q-buy"
-                  href={bookUrl(book)}
-                  target="_blank"
-                  rel="sponsored nofollow noopener"
-                  data-rf-book={book.id}
-                  data-rf-from="home"
-                >
-                  {BOOKS_TEXT[language].buy}
-                </a>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function HomeAnswers({ strings, language }) {
-  const [openShort, setOpenShort] = useState(null);
-  const counted = useRef(new Set());
-  const toggle = (short) => {
-    const opening = openShort !== short;
-    setOpenShort(opening ? short : null);
-    if (opening && !counted.current.has(short)) {
-      counted.current.add(short);
-      track("Home Answer Opened", { topic: short });
-    }
-  };
-  const note = [BOOKS_TEXT[language].disclosure, BOOKS_LANGUAGE_NOTE[language]].filter(Boolean).join(" ");
-  return (
-    <section className="rf-home" aria-labelledby="rf-home-title">
-      <div className="rf-home-hero">
-        <h2 id="rf-home-title">{strings.heroTitle}</h2>
-        <p>{strings.homeLede}</p>
-      </div>
-
-      <div className="rf-home-list">
-        <p className="rf-home-eyebrow">{strings.homeListLabel}</p>
-        {HOME_QUESTIONS.map((item) => (
-          <HomeQuestion
-            key={item.short}
-            item={item}
-            isOpen={openShort === item.short}
-            onToggle={() => toggle(item.short)}
-            strings={strings}
-            language={language}
-          />
-        ))}
-      </div>
-
-      <div className="rf-home-more">
-        <a href="/questions">
-          {strings.homeAllQuestions(QUESTION_COUNT)} <span aria-hidden="true">→</span>
-        </a>
-        <a href="/books">
-          {BOOKS_TEXT[language].cardMore} <span aria-hidden="true">→</span>
-        </a>
-      </div>
-      {strings.homeLanguageNote && <p className="rf-home-fine">{strings.homeLanguageNote}</p>}
-      <p className="rf-home-fine">{note}</p>
+    <section className="rf-ask-intro" aria-labelledby="rf-ask-title">
+      <p className="rf-ask-eyebrow">{strings.askEyebrow}</p>
+      <h2 id="rf-ask-title">{strings.heroTitle}</h2>
+      <p>{strings.askIntro}</p>
+      <a href="/questions">
+        {strings.askBrowse} <span aria-hidden="true">→</span>
+      </a>
     </section>
   );
 }
@@ -1732,13 +1527,7 @@ export default function Restless() {
   const [initial] = useState(() => {
     const link = typeof window === "undefined" ? { question: "", from: "", lang: "" } : readDeepLink(window.location.search);
     const stored = typeof window === "undefined" ? null : readStoredChat();
-    // Reel Studio (/reel) records this page in a phone-sized frame and types
-    // into the question box, so there the box stays at the top as before.
-    const inReel =
-      typeof window !== "undefined" && (window.name === "rf-reel" || /[?&]reel=1(&|$)/.test(window.location.search));
-    // "Ask" links elsewhere on the site point at /#ask.
-    const toAsk = typeof window !== "undefined" && window.location.hash === "#ask";
-    return { link, stored, inReel, toAsk };
+    return { link, stored };
   });
   const [language, setLanguage] = useState(initial.link.lang || initial.stored?.language || "en");
   const [messages, setMessages] = useState(initial.stored?.messages || SEED_MESSAGES.en);
@@ -1806,19 +1595,10 @@ export default function Restless() {
     if (question || from) {
       track("Arrived From Link", { from: from || "link" });
     }
-    // Someone who came here to ask (an "Ask" link, or a question page handing
-    // over a follow-up) goes straight to the question box, which now sits
-    // below the answers on the home page.
-    if (question || from || initial.toAsk) {
-      requestAnimationFrame(() => {
-        const box = document.querySelector("textarea[data-question-input]");
-        box?.scrollIntoView({ block: "center" });
-        if (question) box?.focus();
-      });
-    }
-    if (window.location.search || initial.toAsk) {
+    if (question) requestAnimationFrame(() => document.querySelector("textarea[data-question-input]")?.focus());
+    if (window.location.search) {
       try {
-        window.history.replaceState(null, "", window.location.pathname + (initial.toAsk ? "" : window.location.hash));
+        window.history.replaceState(null, "", window.location.pathname + window.location.hash);
       } catch {
         // harmless if the browser refuses
       }
@@ -2109,7 +1889,7 @@ export default function Restless() {
         transform: `scale(${fontScale})`,
         transformOrigin: "top left",
         backgroundColor: theme.bg,
-        fontFamily: 'Arial, Helvetica, "Helvetica Neue", sans-serif',
+        fontFamily: 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
         overscrollBehaviorX: "none",
         touchAction: "pan-y",
       }}
@@ -2129,7 +1909,9 @@ export default function Restless() {
               </div>
               <div className="min-w-0">
                 <h1 className="font-semibold leading-tight" style={{ color: theme.text, fontSize: "20px" }}>
-                  Restless<span style={{ color: theme.subtext, fontWeight: 400 }}>.faith</span>
+                  <a href="/" aria-label="Restless.faith home">
+                    Restless<span style={{ color: theme.subtext, fontWeight: 400 }}>.faith</span>
+                  </a>
                 </h1>
                 <p className="truncate" style={{ color: theme.subtext, fontSize: "12px" }}>
                   {strings.tagline}
@@ -2160,10 +1942,10 @@ export default function Restless() {
           </div>
 
           <nav className="rf-header-nav" aria-label={strings.navLabel}>
+            <a href="/">{strings.homeLabel}</a>
             <a href="/questions">{strings.questionsLabel}</a>
             <a href="/books" data-rf-books="true" className="rf-header-books">
-              <BookOpen aria-hidden="true" />
-              {BOOKS_TEXT[language].label}
+              {strings.shopLabel}
             </a>
           </nav>
         </div>
@@ -2174,12 +1956,7 @@ export default function Restless() {
         className={`${messages.length === 0 ? "shrink-0" : "flex-1 min-h-0"} overflow-y-auto overflow-x-hidden px-3 sm:px-5 py-5`}
       >
         <div className="max-w-3xl mx-auto w-full space-y-4 min-w-0">
-          {messages.length === 0 &&
-            (initial.inReel ? (
-              <WelcomePanel theme={theme} strings={strings} />
-            ) : (
-              <HomeAnswers strings={strings} language={language} />
-            ))}
+          {messages.length === 0 && <AskIntro strings={strings} />}
 
           {messages.length > 0 && (
             <div className="flex justify-end">
@@ -2249,13 +2026,6 @@ export default function Restless() {
                 <RefreshCcw className="w-3.5 h-3.5" />
                 {strings.retryLabel}
               </button>
-            </div>
-          )}
-
-          {messages.length === 0 && !initial.inReel && (
-            <div className="rf-ask-lead">
-              <h2>{strings.askLeadTitle}</h2>
-              <p>{strings.askLeadBody}</p>
             </div>
           )}
 

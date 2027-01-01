@@ -2,18 +2,25 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { renderSite } from "./scripts/site-pages.mjs";
 
-// Emits the static, crawlable pages (/questions/*, /books, /privacy, 404,
-// sitemap.xml) next to the app on every build. See scripts/site-pages.mjs.
+// Emits the static, crawlable pages (/, /books, /books/*, /questions/*,
+// /privacy, 404, sitemap.xml) on every build. See scripts/site-pages.mjs.
+// The Ask a Question app is the one page Vite builds itself: ask.html, served
+// at /ask (vercel.json has cleanUrls on).
 function staticPages() {
   return {
     name: "restless-static-pages",
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        const pathname = new URL(req.url, "http://localhost").pathname.replace(/\/$/, "");
-        const file = pathname.slice(1) + (pathname.endsWith(".xml") || pathname.endsWith(".html") ? "" : ".html");
+        const url = new URL(req.url, "http://localhost");
+        const pathname = url.pathname.replace(/\/$/, "");
+        if (pathname === "/ask") {
+          req.url = `/ask.html${url.search}`;
+          return next();
+        }
+        const file = pathname === "" ? "index.html" : pathname.slice(1) + (/\.(xml|html|js|csv)$/.test(pathname) ? "" : ".html");
         const html = renderSite()[file];
         if (!html) return next();
-        res.setHeader("Content-Type", file.endsWith(".xml") ? "application/xml" : "text/html; charset=utf-8");
+        res.setHeader("Content-Type", file.endsWith(".xml") ? "application/xml" : file.endsWith(".html") ? "text/html; charset=utf-8" : "text/plain; charset=utf-8");
         res.end(html);
       });
     },
@@ -27,5 +34,6 @@ function staticPages() {
 
 export default defineConfig({
   server: { allowedHosts: ["terminal.local"] },
+  build: { rollupOptions: { input: "ask.html" } },
   plugins: [react(), staticPages()],
 });

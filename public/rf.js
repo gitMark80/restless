@@ -134,6 +134,12 @@
     "Multiple Questions": [["multi", "src", "answers", "2"]],
     "Related Clicked": [["related", "to"]],
     "Home Answer Opened": [["home_open", "topic"]],
+    "Product Viewed": [["product_view", "book"]],
+    "Category Selected": [["category", "category"]],
+    "Product Searched": [["search", "results"]],
+    "Interior Preview Opened": [["preview", "book"]],
+    "Audiobook Sample Played": [["sample", "book"]],
+    "Audiobook Click": [["audiobook", "book"]],
     "Topic Ask Clicked": [["topic_ask", "topic"]],
     "Books Opened": [["books_open", "src"]],
     "Amazon Click": [["amazon", "book"], ["amazon_src", "src"]],
@@ -178,9 +184,9 @@
   }
 
   // Page opened, once per visit per page: <body data-rf-page="eucharist"> on
-  // the static pages; the app at / counts as "home".
+  // the static pages; the Ask a Question app at /ask counts as "ask".
   (function () {
-    var page = (document.body && document.body.getAttribute("data-rf-page")) || (location.pathname === "/" ? "home" : "");
+    var page = (document.body && document.body.getAttribute("data-rf-page")) || (/^\/ask\/?$/.test(location.pathname) ? "ask" : "");
     if (!page) return;
     var seenKey = "rf-page-" + page;
     if (session && session.getItem(seenKey)) return;
