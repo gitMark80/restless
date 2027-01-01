@@ -1,12 +1,12 @@
 {
   "name": "Restless.faith",
   "short_name": "Restless",
-  "description": "Catholic answers for modern questions.",
+  "description": "Catholic books, journals and answers for modern questions.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#08192a",
-  "theme_color": "#08192a",
+  "background_color": "#FAF8F3",
+  "theme_color": "#FAF8F3",
   "icons": [
     { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }

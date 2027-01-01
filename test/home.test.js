@@ -38,14 +38,19 @@ test("the home list doesn't show the same book twice when a topic has another pi
   assert.throws(() => buildHomeQuestions(["not-a-topic"]), /not in content\/topic-index/);
 });
 
-test("\"Ask\" links on the static pages land on the question box", () => {
+test("Ask a Question is one tap away on every page, and old links to it still work", () => {
   const site = renderSite();
-  for (const file of ["questions.html", "books.html", "404.html"]) {
-    assert.match(site[file], /<a class="btn btn-small" href="\/#ask">/, `${file}: header Ask button`);
-    assert.match(site[file], /<a href="\/#ask">Ask a question<\/a>/, `${file}: footer link`);
+  for (const file of ["index.html", "questions.html", "books.html", "404.html", "books/built-on-rock.html"]) {
+    assert.match(site[file], /<a class="tool-link" href="\/ask"/, `${file}: header link`);
+    assert.match(site[file], /<a href="\/ask">Ask a question<\/a>/, `${file}: footer link`);
   }
-  const app = fs.readFileSync(new URL("../src/App.jsx", import.meta.url), "utf8");
-  assert.match(app, /window\.location\.hash === "#ask"/);
+  // The app used to live at /. Links that hand it a question (?q=, ?from=),
+  // a language (?lang=) or Reel Studio (?reel=) are sent on to /ask.
+  const home = site["index.html"];
+  for (const key of ["q", "from", "lang", "reel"]) assert.ok(home.includes(`p.has("${key}")`), `home forwards ?${key}=`);
+  assert.ok(home.includes('l.replace("/ask"+l.search)'));
+  const reel = fs.readFileSync(new URL("../public/reel/index.html", import.meta.url), "utf8");
+  assert.ok(reel.includes("'/ask?reel=1"));
 });
 
 test("the answer-level buttons sit with the question box, and Reel Studio still finds them", () => {

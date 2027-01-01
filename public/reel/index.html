@@ -605,7 +605,7 @@ function tidySite(){ // hide the bits that don't belong in a reel and set the an
   d.querySelectorAll('[data-rf-levels] button').forEach(b=>{if(b.textContent.trim().toLowerCase()===want)b.click()});
 }
 site.addEventListener('load',()=>{handToSite();setTimeout(tidySite,400)});
-function loadSite(){try{localStorage.setItem('restless-theme',S.look)}catch(e){}site.src='/?reel=1&t='+Date.now()}
+function loadSite(){try{localStorage.setItem('restless-theme',S.look)}catch(e){}site.src='/ask?reel=1&t='+Date.now()}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function typeQuestion(q){ // type into the site's box like a person would, then send
   const d=doc();if(!d)return false;const ta=d.querySelector('textarea[data-question-input]');if(!ta)return false;

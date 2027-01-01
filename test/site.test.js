@@ -61,7 +61,7 @@ test("short links in vercel.json match the topics", () => {
 });
 
 test("built pages have titles, canonicals, structured data and working internal links", () => {
-  const pages = new Set(["/", "/questions", "/books", "/privacy", ...TOPICS.map((t) => `/questions/${t.slug}`), ...ownBooks.map(b => `/books/${b.id}`)]);
+  const pages = new Set(["/", "/ask", "/questions", "/books", "/privacy", ...TOPICS.map((t) => `/questions/${t.slug}`), ...ownBooks.map(b => `/books/${b.id}`)]);
   for (const [file, html] of Object.entries(site)) {
     if (!file.endsWith(".html")) continue;
     assert.match(html, /<title>[^<]{10,}<\/title>/, `${file}: title`);
@@ -73,13 +73,13 @@ test("built pages have titles, canonicals, structured data and working internal 
     for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
     for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
       const href = m[1];
-      if (/^\/(api|brand|covers|previews|site\.|rf\.js|book-catalog\.js|_vercel|site\.webmanifest)/.test(href)) continue;
+      if (/^\/(api|brand|covers|previews|fonts|audio|contribute|site\.|rf\.js|store\.js|_vercel|site\.webmanifest)/.test(href)) continue;
       assert.ok(pages.has(href), `${file}: broken internal link ${href}`);
     }
   }
   const eucharist = site["questions/why-do-catholics-believe-in-the-eucharist.html"];
   assert.match(eucharist, /"@type":"Article"/);
-  assert.match(eucharist, /href="\/\?q=Why\+can%27t\+non-Catholics\+receive\+Communion%3F&amp;from=eucharist"/);
+  assert.match(eucharist, /href="\/ask\?q=Why\+can%27t\+non-Catholics\+receive\+Communion%3F&amp;from=eucharist"/);
   assert.match(eucharist, /rel="sponsored nofollow noopener"/);
 });
 
@@ -156,16 +156,19 @@ test("newsletter stays off until Kit is configured, and requires consent", async
 });
 
 
-test("books catalog shows only compact category filters without search or recommendations", () => {
+test("the bookstore lists every title once, with search, category and format filters", () => {
   const html = site["books.html"];
-  assert.doesNotMatch(html, /id="book-search"|data-book-category="all"|data-book-category="recommended"|data-book-group="recommended"/);
-  assert.doesNotMatch(html, /<label[^>]*>Find your next book<\/label>/);
-  const categories = [...html.matchAll(/data-book-category="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(categories, ["journals", "planners", "puzzles", "cookbooks", "guides", "audiobooks"]);
-  assert.doesNotMatch(html, /data-catalog-feature/);
-  assert.equal((html.match(/<details class="catalog-book"/g) || []).length, ownBooks.length + AUDIOBOOKS.length);
-  assert.doesNotMatch(html, /<details[^>]*\sopen(?:[\s>])/);
-  assert.match(html, /<summary>/);
+  for (const book of ownBooks) assert.equal((html.match(new RegExp(`id="book-${book.id}"`, "g")) || []).length, 1, `${book.id}: one listing`);
+  assert.equal((html.match(/<article class="product product-audio"/g) || []).length, AUDIOBOOKS.length, "a dedicated audiobook listing for each audiobook");
+  assert.match(html, /<input id="store-q" type="search" name="q"/);
+  const categories = [...html.matchAll(/data-filter-category="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(categories, ["all", "journals", "planners", "guides", "puzzles", "cookbooks"]);
+  const formats = [...html.matchAll(/data-filter-format="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(formats, ["all", "book", "audiobook"]);
+  assert.match(html, /data-store-clear/);
+  assert.match(html, /data-store-count/);
+  // Books from other publishers are recommended under answers, not sold in our store.
+  for (const book of RECOMMENDED) assert.ok(!html.includes(`data-rf-book="${book.id}"`), `${book.id} is not ours`);
 });
 
 test("all original titles have discoverable detail pages with matching metadata and purchase links", () => {
@@ -182,14 +185,14 @@ test("all original titles have discoverable detail pages with matching metadata 
     assert.equal(data.author.name, book.author || 'M. B. Reston');
     assert.equal(data.url, `https://restless.faith${path}`);
   }
-  assert.match(site['books/built-on-rock.html'], /id="inside"/);
-  assert.match(site['books.html'], /data-catalog-controls hidden/);
+  assert.match(site['books/built-on-rock.html'], /id="preview"/);
+  assert.match(site['books.html'], /data-store-controls hidden/);
   for (const m of site['books/built-on-rock.html'].matchAll(/src="(\/previews\/[^"]+)"/g)) assert.ok(fs.existsSync(new URL(`../public${m[1]}`, import.meta.url)));
 });
 
 test("audiobooks have a sample, a square cover and a buy button only once a checkout link is set", () => {
   const catalog = site["books.html"];
-  assert.match(catalog, /data-book-group="audiobooks"/);
+  assert.match(catalog, /data-store-section="audiobook"/);
   assert.ok(AUDIOBOOKS.length >= 1);
   for (const audio of AUDIOBOOKS) {
     for (const file of [audio.sample, audio.cover]) assert.ok(fs.existsSync(new URL(`../public${file}`, import.meta.url)), `${file} is missing`);
