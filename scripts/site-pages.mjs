@@ -26,7 +26,7 @@ const OWN_IDS = new Set(OWN_BOOKS.map((b) => b.id));
 const UPDATED = "2026-10-23";
 const BOOKS_UPDATED = "2026-11-09";
 const CATALOG_UPDATED = OWN_BOOKS.reduce((latest, book) => book.dateModified > latest ? book.dateModified : latest, BOOKS_UPDATED);
-const ASSET_VERSION = "9"; // bump to bust caches of site.css, rf.js, store.js and the fonts
+const ASSET_VERSION = "10"; // bump to bust caches of site.css, rf.js, store.js and the fonts
 
 // --- text helpers -------------------------------------------------------------
 
