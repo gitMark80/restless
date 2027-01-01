@@ -33,6 +33,16 @@ const CARD_LINES = {
 // (files in public/previews/<id>/) and its gallery and "Preview the Pages"
 // section appear by themselves. Never add a mock-up.
 export const INTERIORS = {
+  "five-minute-journal-marian": [
+    { src: "/previews/five-minute-journal-marian/guide.png", width: 612, height: 864, label: "Receive the Day" },
+    { src: "/previews/five-minute-journal-marian/morning.png", width: 612, height: 864, label: "Day 1 morning prayer" },
+    { src: "/previews/five-minute-journal-marian/evening.png", width: 612, height: 864, label: "Day 1 evening examen" },
+  ],
+  "five-minute-journal-for-men": [
+    { src: "/previews/five-minute-journal-for-men/guide.png", width: 612, height: 864, label: "Three Men to Pray With" },
+    { src: "/previews/five-minute-journal-for-men/morning.png", width: 612, height: 864, label: "Day 1 morning prayer" },
+    { src: "/previews/five-minute-journal-for-men/evening.png", width: 612, height: 864, label: "Day 1 evening examen" },
+  ],
   "built-on-rock": [
     { src: "/previews/built-on-rock/01_identity_in_christ_300x300.png", width: 300, height: 300, label: "Week 1: Identity in Christ" },
     { src: "/previews/built-on-rock/02_known_by_the_father_300x300.png", width: 300, height: 300, label: "Day 1: Known by the Father" },
@@ -109,12 +119,12 @@ export const SPOTLIGHT = {
 // "Where are you in your faith journey?" Each intention lists the books that
 // fit it, best first. `slug` appears in the URL: /books?intent=daily-prayer
 export const INTENTS = [
-  { slug: "daily-prayer", label: "I want to build a daily prayer habit.", short: "Building a daily prayer habit", ids: ["five-minute-journal", "leave-the-heavy-here", "restless-journal", "ponder-and-keep-2027"] },
+  { slug: "daily-prayer", label: "I want to build a daily prayer habit.", short: "Building a daily prayer habit", ids: ["five-minute-journal", "five-minute-journal-marian", "five-minute-journal-for-men", "leave-the-heavy-here", "restless-journal", "ponder-and-keep-2027"] },
   { slug: "catholic-teaching", label: "I want to understand Catholic teaching.", short: "Understanding Catholic teaching", ids: ["is-that-what-jesus-meant", "jesus-taught", "the-point", "protestants", "confess-priest", "idolatry", "seven-sins-seven-virtues"] },
-  { slug: "husband-father", label: "I want to grow as a Catholic husband or father.", short: "Growing as a Catholic husband or father", ids: ["built-on-rock", "liturgical-planner-2027", "the-goal"] },
+  { slug: "husband-father", label: "I want to grow as a Catholic husband or father.", short: "Growing as a Catholic husband or father", ids: ["built-on-rock", "five-minute-journal-for-men", "liturgical-planner-2027", "the-goal"] },
   { slug: "family", label: "I want to bring faith into my family.", short: "Bringing faith into your family", ids: ["the-goal", "feast-fast-2027", "search-the-word", "sign-of-the-cross-word", "hate-sin"] },
   { slug: "returning", label: "I am returning to the Catholic Church.", short: "Returning to the Catholic Church", ids: ["raised-catholic", "confess-priest", "online-mass", "sinner-mirror", "restless-journal"] },
-  { slug: "gift", label: "I am looking for a meaningful Catholic gift.", short: "A meaningful Catholic gift", ids: ["ponder-and-keep-2027", "five-minute-journal", "built-on-rock", "leave-the-heavy-here", "feast-fast-2027", "search-the-word"] },
+  { slug: "gift", label: "I am looking for a meaningful Catholic gift.", short: "A meaningful Catholic gift", ids: ["ponder-and-keep-2027", "five-minute-journal", "five-minute-journal-marian", "five-minute-journal-for-men", "built-on-rock", "leave-the-heavy-here", "feast-fast-2027", "search-the-word"] },
 ].map((intent) => ({ ...intent, products: pick(intent.ids) }));
 
 export function intentsFor(id) {
